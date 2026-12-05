@@ -1,0 +1,517 @@
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard{
+  min-height:100vh;
+  background:var(--paper);
+  padding:32px 0 60px;
+}
+
+/* ---------- TOP ---------- */
+
+.dashboard-top{
+  width:min(1200px,92%);
+  margin:auto;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+
+  gap:28px;
+  margin-bottom:28px;
+}
+
+.dashboard-brand{
+  display:inline-block;
+  margin:-22px 0 -4px -12px;
+  line-height:0;
+}
+
+.dashboard-brand img{
+  width:128px;
+  height:auto;
+  display:block;
+}
+
+.dashboard-kicker{
+  display:block;
+  color:var(--orange);
+  font-size:10px;
+  letter-spacing:.2em;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.dashboard-top h1{
+  font-size:44px;
+  line-height:.92;
+  font-weight:500;
+}
+
+.dashboard-top p{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+
+.dashboard-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.dashboard-actions button{
+  height:38px;
+  padding:0 18px;
+  border-radius:999px;
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.logout-btn{
+  background:transparent;
+  border:1px solid var(--ink);
+  color:var(--ink);
+}
+
+.logout-btn:hover{
+  background:var(--ink);
+  color:white;
+}
+
+.ai-btn{
+  background:var(--gold);
+  border:none;
+  color:var(--ink);
+  font-weight:500;
+}
+
+.ai-btn:hover{
+  filter:brightness(.95);
+}
+
+.new-trip-btn{
+  background:var(--green);
+  border:none;
+  color:white;
+  font-weight:500;
+}
+
+.new-trip-btn:hover{
+  transform:translateY(-1px);
+}
+
+/* ---------- INVITATION INBOX ---------- */
+
+.invitations-inbox{
+  width:min(1200px,92%);
+  margin:0 auto 28px;
+  background:var(--paper-light);
+  border:1px solid rgba(48,39,31,.09);
+  border-left:5px solid var(--orange);
+  border-radius:20px;
+  padding:20px 24px;
+  box-shadow:var(--shadow);
+}
+
+.inbox-kicker{
+  display:block;
+  color:var(--orange);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.18em;
+  margin-bottom:4px;
+}
+
+.inbox-header h2{
+  font-size:26px;
+  font-weight:500;
+  margin-bottom:14px;
+}
+
+.invitation-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.invitation-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:14px 16px;
+  background:#f7efe1;
+  border-radius:14px;
+}
+
+.invitation-info strong{
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:22px;
+  font-weight:600;
+}
+
+.invitation-info p{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.invitation-info span{
+  color:var(--ink);
+  font-weight:500;
+}
+
+.invitation-actions{
+  display:flex;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.invite-decline-btn,
+.invite-accept-btn{
+  height:34px;
+  padding:0 16px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.invite-decline-btn{
+  background:transparent;
+  border:1px solid #cdbda3;
+  color:var(--muted);
+}
+
+.invite-decline-btn:hover{
+  border-color:var(--ink);
+  color:var(--ink);
+}
+
+.invite-accept-btn{
+  background:var(--green);
+  border:1px solid var(--green);
+  color:white;
+}
+
+.invite-accept-btn:hover{
+  background:var(--orange);
+  border-color:var(--orange);
+}
+
+/* ---------- SEARCH & FILTER ---------- */
+
+.dashboard-controls{
+  width:min(1200px,92%);
+  margin:0 auto 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.dashboard-search{
+  width:280px;
+  max-width:100%;
+  height:38px;
+  background:var(--paper-light);
+  border:1px solid #d9cbb5;
+  border-radius:999px;
+  padding:0 16px;
+  font-size:13px;
+}
+
+.dashboard-filters{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.dashboard-filters button{
+  height:34px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1px solid #d9cbb5;
+  background:var(--paper-light);
+  color:var(--muted);
+  font-size:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.dashboard-filters button.active{
+  background:var(--green);
+  border-color:var(--green);
+  color:white;
+}
+
+.dashboard-error{
+  width:min(1200px,92%);
+  margin:0 auto 18px;
+  padding:12px 16px;
+  border-radius:14px;
+  background:#fdece6;
+  color:#8c3419;
+  font-size:13px;
+}
+
+/* ---------- GRID ---------- */
+
+.trip-grid{
+  width:min(1200px,92%);
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:18px;
+}
+
+/* ---------- EMPTY ---------- */
+
+.empty-state{
+  grid-column:1/-1;
+
+  padding:48px;
+
+  border-radius:22px;
+
+  text-align:center;
+
+  background:var(--paper-light);
+  box-shadow:var(--shadow);
+}
+
+.empty-state h3{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.empty-state p{
+  color:var(--muted);
+}
+
+/* ---------- TRIP CARD ---------- */
+
+.trip-card{
+  background:var(--paper-light);
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  border-top:5px solid var(--green);
+
+  box-shadow:var(--shadow);
+
+  transition:.25s;
+
+  cursor:pointer;
+}
+
+.trip-card:hover{
+  transform:translateY(-5px);
+}
+
+.trip-image{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  display:block;
+}
+
+.trip-content{
+  padding:16px 18px 18px;
+}
+
+.trip-badges-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+.location-badge{
+  display:inline-block;
+  background:#efe6d3;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+
+.role-badge{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:999px;
+}
+
+.role-badge.owner{
+  background:#e5eee3;
+  color:var(--green);
+}
+
+.role-badge.shared{
+  background:#fbe8dc;
+  color:#a44818;
+}
+
+.trip-card h3{
+  font-size:24px;
+  font-style:italic;
+  margin-bottom:6px;
+}
+
+.trip-card small{
+  display:block;
+  color:#8a7f73;
+  font-size:12px;
+}
+
+.trip-card-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:16px;
+}
+
+/* Member circles */
+
+.member-bubbles{
+  display:flex;
+  gap:6px;
+}
+
+.member-bubbles span{
+  width:32px;
+  height:32px;
+
+  border-radius:50%;
+
+  background:var(--green);
+  color:white;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:13px;
+  font-weight:600;
+}
+
+.trip-budget-pill{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media(max-width:900px){
+
+.dashboard-top{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.dashboard-top h1{
+font-size:38px;
+}
+
+.trip-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:768px){
+
+.dashboard{
+padding:24px 0 40px;
+}
+
+.dashboard-top{
+margin-bottom:24px;
+}
+
+.dashboard-top h1{
+font-size:32px;
+}
+
+.dashboard-top p{
+font-size:14px;
+}
+
+.dashboard-actions{
+width:100%;
+}
+
+.dashboard-actions button{
+flex:1;
+min-width:110px;
+}
+
+.invitation-card{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.invitation-actions{
+width:100%;
+}
+
+.invitation-actions button{
+flex:1;
+}
+
+.dashboard-search{
+width:100%;
+}
+
+.trip-grid{
+grid-template-columns:1fr;
+gap:16px;
+}
+
+.trip-card h3{
+font-size:22px;
+}
+
+.empty-state{
+padding:36px 24px;
+}
+
+}
+
+/* =====================================
+   SMALL PHONES
+===================================== */
+
+@media(max-width:420px){
+
+.dashboard-top h1{
+font-size:28px;
+}
+
+.dashboard-actions button{
+font-size:12px;
+height:40px;
+}
+
+}
